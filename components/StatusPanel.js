@@ -27,7 +27,7 @@ export default function StatusPanel({
   const hasPaid = Boolean(uid && match?.paid?.[uid]);
 
   return (
-    <div className="bg-white rounded-2xl p-5 sm:p-6 text-ink shadow-sm">
+    <div className="bg-surface border border-divider rounded-2xl p-5 sm:p-6 text-ink shadow-sm">
       {!isMatched ? (
         <div>
           <div className="flex items-center gap-3 mb-4">
@@ -47,7 +47,7 @@ export default function StatusPanel({
           <div className="rounded-2xl border border-divider bg-page-bg/60 p-4 space-y-3 mb-5">
             <div className="flex items-start gap-3">
               <div className="flex flex-col items-center pt-1">
-                <span className="w-3.5 h-3.5 rounded-full border-[3px] border-green-dot bg-white" />
+                <span className="w-3.5 h-3.5 rounded-full border-[3px] border-green-dot bg-surface" />
                 <span className="w-0.5 h-5 bg-divider my-0.5" />
                 <MapPin className="w-3.5 h-3.5 text-amber" strokeWidth={2.5} />
               </div>
@@ -93,7 +93,7 @@ export default function StatusPanel({
           <div className="rounded-2xl border border-divider bg-page-bg/60 p-4 space-y-3 mb-4">
             <div className="flex items-start gap-3">
               <div className="flex flex-col items-center pt-1">
-                <span className="w-3.5 h-3.5 rounded-full border-[3px] border-green-dot bg-white" />
+                <span className="w-3.5 h-3.5 rounded-full border-[3px] border-green-dot bg-surface" />
                 <span className="w-0.5 h-5 bg-divider my-0.5" />
                 <MapPin className="w-3.5 h-3.5 text-amber" strokeWidth={2.5} />
               </div>
@@ -128,7 +128,7 @@ export default function StatusPanel({
               type="button"
               onClick={onPayClick}
               disabled={paying || hasPaid}
-              className="w-full h-14 rounded-2xl bg-amber text-navy font-bold text-base flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.99] transition disabled:opacity-70"
+              className="w-full h-14 rounded-2xl bg-amber text-surface font-bold text-base flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.99] transition disabled:opacity-70"
             >
               <CreditCard className="w-5 h-5" />
               {paying

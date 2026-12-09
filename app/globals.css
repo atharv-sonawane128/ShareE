@@ -5,8 +5,8 @@
 @layer base {
   html,
   body {
-    background-color: #faf8f5;
-    color: #1b1b1b;
+    background-color: #f2ead7;
+    color: #123b2d;
     -webkit-tap-highlight-color: transparent;
   }
 }

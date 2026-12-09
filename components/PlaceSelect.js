@@ -15,7 +15,7 @@ export default function PlaceSelect({
     <div className="flex items-center gap-3.5 px-4 py-3.5">
       {variant === "from" ? (
         <span
-          className="w-4 h-4 rounded-full border-[3.5px] border-green-dot bg-white shrink-0"
+          className="w-4 h-4 rounded-full border-[3.5px] border-green-dot bg-surface shrink-0"
           aria-hidden="true"
         />
       ) : (

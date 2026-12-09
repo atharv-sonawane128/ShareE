@@ -21,7 +21,7 @@ export default function ConfirmDialog({
       aria-modal="true"
       aria-labelledby="dialog-title"
     >
-      <div className="w-full max-w-sm bg-white rounded-3xl p-6 shadow-xl">
+      <div className="w-full max-w-sm bg-surface border border-divider rounded-3xl p-6 shadow-xl">
         {title && (
           <h3 id="dialog-title" className="text-lg font-bold text-navy mb-2">
             {title}
@@ -33,7 +33,7 @@ export default function ConfirmDialog({
           <button
             type="button"
             onClick={onConfirm}
-            className="w-full h-12 rounded-2xl bg-amber text-navy font-bold text-sm hover:brightness-95 transition"
+            className="w-full h-12 rounded-2xl bg-amber text-surface font-bold text-sm hover:brightness-95 transition"
           >
             {confirmLabel}
           </button>
@@ -54,7 +54,7 @@ export default function ConfirmDialog({
               className={`flex-1 h-12 rounded-2xl font-bold text-sm transition disabled:opacity-60 ${
                 danger
                   ? "bg-red-600 text-white hover:bg-red-700"
-                  : "bg-amber text-navy hover:brightness-95"
+                  : "bg-amber text-surface hover:brightness-95"
               }`}
             >
               {loading ? "Please wait..." : confirmLabel}

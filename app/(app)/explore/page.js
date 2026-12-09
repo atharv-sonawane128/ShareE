@@ -34,8 +34,8 @@ export default function ExplorePage() {
         </p>
       </div>
 
-      <div className="bg-navy rounded-3xl p-6 sm:p-8 lg:p-10 text-white shadow-lg mb-6">
-        <div className="bg-white rounded-2xl p-6 sm:p-8 text-ink flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <div className="bg-navy rounded-3xl p-6 sm:p-8 lg:p-10 text-surface shadow-lg mb-6">
+        <div className="bg-surface rounded-2xl p-6 sm:p-8 text-ink flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="flex items-start gap-4 sm:gap-5 max-w-xl">
             <div className="w-14 h-14 rounded-2xl bg-amber/15 text-amber flex items-center justify-center shrink-0">
               <Compass className="w-7 h-7" />
@@ -57,7 +57,7 @@ export default function ExplorePage() {
 
           <Link
             href="/home/"
-            className="w-full lg:w-auto lg:px-8 h-14 rounded-2xl bg-amber text-navy font-bold text-base inline-flex items-center justify-center hover:brightness-95 transition shrink-0"
+            className="w-full lg:w-auto lg:px-8 h-14 rounded-2xl bg-amber text-surface font-bold text-base inline-flex items-center justify-center hover:brightness-95 transition shrink-0"
           >
             Back to Home
           </Link>
@@ -68,7 +68,7 @@ export default function ExplorePage() {
         {UPCOMING_FEATURES.map(({ icon: Icon, title, description }) => (
           <div
             key={title}
-            className="bg-white rounded-2xl border border-divider p-5 flex flex-col justify-between"
+            className="bg-surface rounded-2xl border border-divider p-5 flex flex-col justify-between"
           >
             <div>
               <div className="w-10 h-10 rounded-xl bg-page-bg text-navy flex items-center justify-center mb-3.5">

@@ -14,7 +14,7 @@ export const metadata = {
   description:
     "Share your auto-rickshaw ride, find a buddy on the same route, and split the fare.",
   icons: {
-    icon: "/icon.svg",
+    icon: "/logo.jpg",
   },
 };
 
@@ -22,7 +22,7 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
-  themeColor: "#101C36",
+  themeColor: "#123B2D",
 };
 
 export default function RootLayout({ children }) {
@@ -37,8 +37,8 @@ export default function RootLayout({ children }) {
               duration: 3500,
               style: {
                 borderRadius: "16px",
-                background: "#101C36",
-                color: "#FFFFFF",
+                background: "#123B2D",
+                color: "#FAF7EE",
                 fontSize: "14px",
                 fontWeight: "500",
                 padding: "12px 16px",

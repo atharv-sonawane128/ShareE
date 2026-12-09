@@ -1,6 +1,6 @@
 export function HomeCardSkeleton() {
   return (
-    <div className="bg-white rounded-2xl p-5 space-y-4 animate-pulse">
+    <div className="bg-surface border border-divider rounded-2xl p-5 space-y-4 animate-pulse">
       <div className="h-4 w-32 bg-divider rounded-lg" />
       <div className="h-12 w-full bg-page-bg rounded-xl" />
       <div className="h-12 w-full bg-page-bg rounded-xl" />
@@ -15,7 +15,7 @@ export function RideListSkeleton() {
       {[1, 2, 3].map((item) => (
         <div
           key={item}
-          className="bg-white rounded-2xl p-4 border border-divider animate-pulse space-y-3"
+          className="bg-surface rounded-2xl p-4 border border-divider animate-pulse space-y-3"
         >
           <div className="flex justify-between items-center">
             <div className="h-4 w-40 bg-divider rounded-lg" />
@@ -30,7 +30,7 @@ export function RideListSkeleton() {
 
 export function ProfileSkeleton() {
   return (
-    <div className="bg-white rounded-3xl p-6 border border-divider animate-pulse space-y-5">
+    <div className="bg-surface rounded-3xl p-6 border border-divider animate-pulse space-y-5">
       <div className="flex flex-col items-center gap-3">
         <div className="w-20 h-20 rounded-full bg-divider" />
         <div className="h-5 w-36 bg-divider rounded-lg" />
