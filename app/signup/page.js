@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { doc, serverTimestamp, setDoc } from "firebase/firestore";
-import { ArrowLeft, Eye, EyeOff, Loader2 } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, Loader2, ShieldCheck } from "lucide-react";
 import toast from "react-hot-toast";
 import { auth, db, isFirebaseConfigured } from "@/lib/firebase";
 import { getFriendlyAuthError } from "@/lib/firebaseErrors";
@@ -34,9 +34,9 @@ export default function SignupPage() {
 
   if (authLoading || user) {
     return (
-      <div className="min-h-screen bg-navy flex flex-col items-center justify-center p-6">
-        <div className="w-12 h-12 rounded-full border-4 border-white/20 border-t-amber animate-spin mb-4" />
-        <p className="text-sm font-medium text-white/75">Loading ShareE...</p>
+      <div className="min-h-screen bg-[#F2EAD7] flex flex-col items-center justify-center p-6">
+        <div className="w-11 h-11 rounded-full border-[3px] border-[#DED6C4] border-t-[#E56835] animate-spin mb-4" />
+        <p className="text-sm font-medium text-[#77745E]">Loading ShareE...</p>
       </div>
     );
   }
@@ -121,26 +121,37 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="min-h-screen bg-navy flex flex-col lg:items-center lg:justify-center lg:p-8">
-      {/* Mobile top navy bar */}
-      <div className="px-6 pt-6 pb-8 max-w-md w-full mx-auto lg:hidden">
+    <div className="relative min-h-screen overflow-x-hidden bg-[#F2EAD7] text-[#123B2D] flex flex-col lg:items-center lg:justify-center lg:p-8">
+      {/* Subtle background lighting & gradient depth */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(220,227,212,0.6),transparent_70%)]" />
+        <div className="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-[#E56835]/[0.08] blur-3xl" />
+        <div className="absolute bottom-0 right-0 h-[28rem] w-[28rem] rounded-full bg-[#DCE3D4]/50 blur-3xl" />
+      </div>
+
+      {/* Mobile top bar */}
+      <div className="relative z-10 px-6 pt-6 pb-6 max-w-md w-full mx-auto lg:hidden flex items-center justify-between">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-white font-medium text-sm hover:text-amber transition-colors"
+          className="inline-flex items-center gap-2 text-[#123B2D] font-medium text-sm hover:text-[#E56835] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back</span>
         </Link>
+        <Logo size="md" />
       </div>
 
       {/* Responsive Wrapper: mobile rounded-top sheet / PC split card */}
-      <div className="flex-1 lg:flex-none w-full lg:max-w-5xl bg-white rounded-t-3xl lg:rounded-3xl shadow-2xl overflow-hidden lg:grid lg:grid-cols-12">
+      <div className="relative z-10 flex-1 lg:flex-none w-full lg:max-w-5xl bg-[#FAF7EE] border border-[#DED6C4] rounded-t-3xl lg:rounded-3xl shadow-[0_24px_60px_-15px_rgba(18,59,45,0.2)] overflow-hidden lg:grid lg:grid-cols-12">
         {/* Desktop Left Branding Panel */}
-        <div className="hidden lg:flex lg:col-span-5 bg-[#0C162B] text-white p-10 flex-col justify-between border-r border-white/10">
+        <div className="hidden lg:flex lg:col-span-5 bg-gradient-to-b from-[#123B2D] to-[#0D2B21] text-[#FAF7EE] p-10 flex-col justify-between border-r border-[#123B2D]">
           <div>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-white/80 font-medium text-sm hover:text-amber transition-colors mb-10"
+              className="inline-flex items-center gap-2 text-[#DCE3D4] font-medium text-sm hover:text-[#E56835] transition-colors mb-10"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Welcome</span>
@@ -148,23 +159,24 @@ export default function SignupPage() {
 
             <Logo dark size="lg" />
 
-            <h2 className="text-2xl font-bold mt-8 mb-2">
-              Find a travel buddy in seconds
+            <h2 className="text-2xl font-bold text-[#FAF7EE] mt-8 mb-2">
+              Find a travel buddy{" "}
+              <span className="text-[#E56835]">in seconds</span>
             </h2>
-            <p className="text-sm text-white/70 leading-relaxed">
+            <p className="text-sm text-[#DCE3D4]/85 leading-relaxed">
               Create your ShareE account once and use it seamlessly across the
               mobile app and desktop web.
             </p>
           </div>
 
-          <div className="flex items-center gap-4 pt-8 border-t border-white/10">
+          <div className="flex items-center gap-4 pt-8 border-t border-[#FAF7EE]/15">
             <div
-              className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-3xl shrink-0"
+              className="w-12 h-12 rounded-2xl bg-[#E56835]/15 border border-[#E56835]/30 flex items-center justify-center shrink-0"
               aria-hidden="true"
             >
-              🛺
+              <ShieldCheck className="w-5 h-5 text-[#E56835]" />
             </div>
-            <p className="text-xs text-white/75 leading-relaxed">
+            <p className="text-xs text-[#DCE3D4]/85 leading-relaxed">
               Your phone number stays private until both riders confirm the
               matched trip.
             </p>
@@ -172,21 +184,21 @@ export default function SignupPage() {
         </div>
 
         {/* Form Panel */}
-        <div className="lg:col-span-7 px-6 pt-8 pb-10 sm:px-10 sm:py-12">
+        <div className="lg:col-span-7 px-6 pt-8 pb-10 sm:px-10 sm:py-12 bg-[#FAF7EE]">
           <div className="max-w-md mx-auto">
-            <h1 className="text-2xl sm:text-3xl font-bold text-navy mb-1.5">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#123B2D] mb-1.5">
               Create Account
             </h1>
-            <p className="text-sm text-grey-text mb-7">
-              Share your auto ride and split the fare
+            <p className="text-sm text-[#77745E] mb-7">
+              Share your ride and split the fare
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-              <div className="bg-white rounded-2xl border border-divider divide-y divide-divider overflow-hidden">
+              <div className="bg-[#F2EAD7]/55 rounded-2xl border border-[#DED6C4] divide-y divide-[#DED6C4] overflow-hidden focus-within:border-[#123B2D]/40 transition-colors">
                 <div className="px-4 py-3.5">
                   <label
                     htmlFor="signup-name"
-                    className="block text-[11px] font-medium uppercase tracking-wider text-grey-text mb-1"
+                    className="block text-[11px] font-medium uppercase tracking-wider text-[#77745E] mb-1"
                   >
                     Full Name
                   </label>
@@ -196,8 +208,8 @@ export default function SignupPage() {
                     autoComplete="name"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="Aarav Sharma"
-                    className="w-full bg-transparent text-sm sm:text-base font-medium text-ink placeholder:text-grey-text/60 focus:outline-none"
+                    placeholder="Enter Your Name"
+                    className="w-full bg-transparent text-sm sm:text-base font-medium text-[#123B2D] placeholder:text-[#77745E]/65 focus:outline-none"
                     required
                   />
                 </div>
@@ -205,7 +217,7 @@ export default function SignupPage() {
                 <div className="px-4 py-3.5">
                   <label
                     htmlFor="signup-email"
-                    className="block text-[11px] font-medium uppercase tracking-wider text-grey-text mb-1"
+                    className="block text-[11px] font-medium uppercase tracking-wider text-[#77745E] mb-1"
                   >
                     Email
                   </label>
@@ -215,8 +227,8 @@ export default function SignupPage() {
                     autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    className="w-full bg-transparent text-sm sm:text-base font-medium text-ink placeholder:text-grey-text/60 focus:outline-none"
+                    placeholder="Enter Your Email Address"
+                    className="w-full bg-transparent text-sm sm:text-base font-medium text-[#123B2D] placeholder:text-[#77745E]/65 focus:outline-none"
                     required
                   />
                 </div>
@@ -224,12 +236,12 @@ export default function SignupPage() {
                 <div className="px-4 py-3.5">
                   <label
                     htmlFor="signup-phone"
-                    className="block text-[11px] font-medium uppercase tracking-wider text-grey-text mb-1"
+                    className="block text-[11px] font-medium uppercase tracking-wider text-[#77745E] mb-1"
                   >
                     Phone Number
                   </label>
                   <div className="flex items-center gap-2">
-                    <span className="text-sm sm:text-base font-semibold text-navy select-none">
+                    <span className="text-sm sm:text-base font-semibold text-[#123B2D] select-none">
                       +91
                     </span>
                     <input
@@ -239,9 +251,9 @@ export default function SignupPage() {
                       autoComplete="tel-national"
                       value={phone}
                       onChange={handlePhoneChange}
-                      placeholder="9876543210"
+                      placeholder="Enter Your Phone No."
                       maxLength={10}
-                      className="w-full bg-transparent text-sm sm:text-base font-medium text-ink placeholder:text-grey-text/60 focus:outline-none"
+                      className="w-full bg-transparent text-sm sm:text-base font-medium text-[#123B2D] placeholder:text-[#77745E]/65 focus:outline-none"
                       required
                     />
                   </div>
@@ -250,7 +262,7 @@ export default function SignupPage() {
                 <div className="px-4 py-3.5">
                   <label
                     htmlFor="signup-password"
-                    className="block text-[11px] font-medium uppercase tracking-wider text-grey-text mb-1"
+                    className="block text-[11px] font-medium uppercase tracking-wider text-[#77745E] mb-1"
                   >
                     Password (min 6 characters)
                   </label>
@@ -262,7 +274,7 @@ export default function SignupPage() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Create a password"
-                      className="w-full bg-transparent text-sm sm:text-base font-medium text-ink placeholder:text-grey-text/60 focus:outline-none"
+                      className="w-full bg-transparent text-sm sm:text-base font-medium text-[#123B2D] placeholder:text-[#77745E]/65 focus:outline-none"
                       required
                     />
                     <button
@@ -271,7 +283,7 @@ export default function SignupPage() {
                       aria-label={
                         showPassword ? "Hide password" : "Show password"
                       }
-                      className="p-1 text-grey-text hover:text-navy transition-colors"
+                      className="p-1 text-[#77745E] hover:text-[#123B2D] transition-colors"
                     >
                       {showPassword ? (
                         <EyeOff className="w-5 h-5" />
@@ -295,7 +307,7 @@ export default function SignupPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full h-14 rounded-2xl bg-amber text-navy font-bold text-base flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.99] transition disabled:opacity-70"
+                className="w-full h-[52px] rounded-xl bg-[#E56835] text-[#FAF7EE] font-semibold text-base flex items-center justify-center gap-2 shadow-[0_10px_30px_-10px_rgba(229,104,53,0.4)] hover:bg-[#d65b29] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E56835] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF7EE] transition-all duration-200 disabled:opacity-70"
               >
                 {submitting ? (
                   <>
@@ -308,11 +320,11 @@ export default function SignupPage() {
               </button>
             </form>
 
-            <p className="mt-7 text-center text-sm text-grey-text">
+            <p className="mt-7 text-center text-sm text-[#77745E]">
               Already have an account?{" "}
               <Link
                 href="/login/"
-                className="font-bold text-navy hover:text-amber transition-colors"
+                className="font-bold text-[#123B2D] hover:text-[#E56835] transition-colors"
               >
                 Log In
               </Link>

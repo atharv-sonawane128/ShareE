@@ -10,14 +10,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        navy: "#101C36",
-        amber: "#F7B731",
-        "page-bg": "#FAF8F5",
-        "grey-text": "#6B7280",
-        divider: "#ECEAE6",
-        "inactive-nav": "#8A93A6",
-        "green-dot": "#16A06B",
-        ink: "#1B1B1B",
+        navy: "#123B2D",
+        amber: "#E56835",
+        "page-bg": "#F2EAD7",
+        surface: "#FAF7EE",
+        "grey-text": "#77745E",
+        divider: "#DED6C4",
+        "inactive-nav": "#77745E",
+        "green-dot": "#1F6E52",
+        ink: "#123B2D",
+        sage: "#DCE3D4",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "-apple-system", "sans-serif"],

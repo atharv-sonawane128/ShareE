@@ -81,15 +81,15 @@ export default function ProfilePage() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
           {/* Left Identity Card */}
           <div className="md:col-span-5 space-y-4">
-            <div className="bg-navy rounded-3xl p-6 sm:p-8 text-white text-center shadow-lg">
+            <div className="bg-navy rounded-3xl p-6 sm:p-8 text-surface text-center shadow-lg">
               <div
-                className="w-20 h-20 rounded-full bg-white/15 border border-white/20 flex items-center justify-center mx-auto mb-3 text-4xl select-none"
+                className="w-20 h-20 rounded-full bg-amber/15 border border-amber/30 flex items-center justify-center mx-auto mb-3 text-amber select-none"
                 aria-hidden="true"
               >
-                🛺
+                <UserIcon className="w-9 h-9" />
               </div>
-              <h2 className="text-xl font-bold text-white">{displayName}</h2>
-              <p className="text-sm text-white/75 mt-0.5 break-all">
+              <h2 className="text-xl font-bold text-surface">{displayName}</h2>
+              <p className="text-sm text-sage/80 mt-0.5 break-all">
                 {displayEmail}
               </p>
             </div>
@@ -106,7 +106,7 @@ export default function ProfilePage() {
           </div>
 
           {/* Right Account Details */}
-          <div className="md:col-span-7 bg-white rounded-3xl border border-divider divide-y divide-divider overflow-hidden">
+          <div className="md:col-span-7 bg-surface rounded-3xl border border-divider divide-y divide-divider overflow-hidden">
             <div className="px-6 py-4 bg-page-bg/50">
               <h3 className="text-sm font-bold text-navy">
                 Account Information

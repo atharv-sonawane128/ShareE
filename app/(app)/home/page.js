@@ -10,6 +10,9 @@ import {
   Clock,
   Loader2,
   MapPin,
+  Route,
+  ShieldCheck,
+  Sparkles,
   Users,
 } from "lucide-react";
 import toast from "react-hot-toast";
@@ -192,160 +195,204 @@ export default function HomePage() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-8">
       {/* Top Bar */}
-      <div className="flex items-center justify-between mb-5 lg:mb-6">
+      <div className="flex items-center justify-between gap-4 mb-6 lg:mb-7">
         <div className="md:hidden">
           <Logo />
         </div>
-        <div className="hidden md:block">
-          <p className="text-xs font-semibold uppercase tracking-wider text-grey-text">
-            Auto-Rickshaw Fare Sharing
-          </p>
+
+        <div className="hidden md:flex items-center gap-3">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-divider bg-surface px-3 py-1 text-xs font-semibold text-navy shadow-xs">
+            <Sparkles className="w-3.5 h-3.5 text-amber" aria-hidden="true" />
+            Smart Ride Sharing
+          </span>
+          <span className="text-sm text-grey-text">
+            Welcome back,{" "}
+            <span className="font-semibold text-navy">{firstName}</span>
+          </span>
         </div>
 
-        <button
-          type="button"
-          onClick={handleBellClick}
-          aria-label="Notifications"
-          className="relative w-11 h-11 rounded-2xl bg-white border border-divider flex items-center justify-center text-navy hover:bg-navy/5 transition-colors shadow-xs"
-        >
-          <Bell className="w-5 h-5" />
-          {activeRequest && (
-            <span
-              className={`absolute top-2.5 right-2.5 w-2 h-2 rounded-full ${
-                activeRequest.status === "matched"
-                  ? "bg-green-dot"
-                  : "bg-amber"
-              }`}
-            />
-          )}
-        </button>
+        <div className="flex items-center gap-2.5">
+          <Link
+            href="/rides/"
+            className="hidden sm:inline-flex items-center gap-1.5 h-11 px-4 rounded-2xl bg-surface border border-divider text-xs font-semibold text-navy hover:border-navy/35 transition-colors shadow-xs"
+          >
+            <Route className="w-3.5 h-3.5 text-amber" aria-hidden="true" />
+            <span>My Rides</span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={handleBellClick}
+            aria-label="Notifications"
+            className="relative w-11 h-11 rounded-2xl bg-surface border border-divider flex items-center justify-center text-navy hover:border-navy/35 transition-colors shadow-xs"
+          >
+            <Bell className="w-5 h-5" />
+            {activeRequest && (
+              <span
+                className={`absolute top-2.5 right-2.5 w-2 h-2 rounded-full ${
+                  activeRequest.status === "matched"
+                    ? "bg-green-dot"
+                    : "bg-amber"
+                }`}
+              />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Responsive Desktop Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-        {/* Main Navy Booking / Status Card */}
-        <section className="lg:col-span-7 bg-navy rounded-3xl p-5 sm:p-7 lg:p-8 text-white shadow-lg">
-          <p className="text-sm text-white/80 font-medium mb-1">
-            Hi, {firstName} 👋 Your next journey starts here.
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-5 sm:mb-6">
-            Where are you going?
-          </h1>
+        {/* Main Forest Green Booking / Status Card */}
+        <section className="relative overflow-hidden lg:col-span-7 bg-gradient-to-br from-[#123B2D] to-[#0D2B21] rounded-3xl p-5 sm:p-7 lg:p-8 text-surface shadow-[0_24px_60px_-15px_rgba(18,59,45,0.3)] border border-[#123B2D]">
+          {/* Subtle ambient highlight */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-amber/[0.1] blur-3xl"
+          />
 
-          {initializing ? (
-            <HomeCardSkeleton />
-          ) : activeRequest ? (
-            <StatusPanel
-              request={activeRequest}
-              match={activeMatch}
-              uid={user?.uid}
-              onCancelClick={() => setConfirmCancelOpen(true)}
-              onPayClick={handlePayToConfirm}
-              cancelling={cancelling}
-              paying={paying}
-            />
-          ) : (
-            <form onSubmit={handleFindBuddy} className="space-y-4" noValidate>
-              {/* Route White Box: stacked on mobile, side-by-side on md+ */}
-              <div className="bg-white rounded-2xl text-ink relative overflow-visible">
-                <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-divider">
-                  <PlaceSelect
-                    id="from-place"
-                    label="From"
-                    value={from}
-                    onChange={setFrom}
-                    variant="from"
-                    placeholder="Choose pickup point"
-                  />
+          <div className="relative z-10">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-surface/10 border border-surface/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-sage">
+                Plan your trip
+              </span>
+              {!activeRequest && from && to && (
+                <span className="text-xs font-medium text-sage/90 truncate max-w-[240px]">
+                  {from} → {to}
+                </span>
+              )}
+            </div>
 
-                  <PlaceSelect
-                    id="to-place"
-                    label="To"
-                    value={to}
-                    onChange={setTo}
-                    variant="to"
-                    placeholder="Choose destination"
-                  />
-                </div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-surface mb-1.5">
+              Where are you going?
+            </h1>
+            <p className="text-xs sm:text-sm text-sage/80 mb-5 sm:mb-6">
+              Hi {firstName}, pick your stops and departure window to match with
+              a rider going your way.
+            </p>
 
-                {/* Swap button: right-aligned on divider for mobile, centered on md+ */}
-                <button
-                  type="button"
-                  onClick={handleSwap}
-                  aria-label="Swap pickup and destination"
-                  title="Swap"
-                  className="absolute right-4 top-1/2 -translate-y-1/2 md:right-auto md:left-1/2 md:-translate-x-1/2 w-8 h-8 rounded-full bg-page-bg border border-divider flex items-center justify-center text-navy hover:bg-amber hover:border-amber transition-colors shadow-xs z-10"
-                >
-                  <ArrowUpDown className="w-4 h-4 md:rotate-90" />
-                </button>
-              </div>
-
-              {/* Date & Time White Box: stacked on mobile, 3-col on md+ */}
-              <div className="bg-white rounded-2xl text-ink grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-divider overflow-hidden">
-                <div className="px-4 py-3">
-                  <label
-                    htmlFor="trip-date"
-                    className="block text-[11px] font-medium uppercase tracking-wider text-grey-text mb-1"
-                  >
-                    Date
-                  </label>
-                  <div className="flex items-center gap-2.5">
-                    <Calendar
-                      className="w-4 h-4 text-grey-text shrink-0"
-                      aria-hidden="true"
+            {initializing ? (
+              <HomeCardSkeleton />
+            ) : activeRequest ? (
+              <StatusPanel
+                request={activeRequest}
+                match={activeMatch}
+                uid={user?.uid}
+                onCancelClick={() => setConfirmCancelOpen(true)}
+                onPayClick={handlePayToConfirm}
+                cancelling={cancelling}
+                paying={paying}
+              />
+            ) : (
+              <form onSubmit={handleFindBuddy} className="space-y-4" noValidate>
+                {/* Route Card: stacked on mobile, side-by-side on md+ */}
+                <div className="bg-surface rounded-2xl text-ink relative overflow-visible shadow-sm">
+                  <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-divider">
+                    <PlaceSelect
+                      id="from-place"
+                      label="From"
+                      value={from}
+                      onChange={setFrom}
+                      variant="from"
+                      placeholder="Choose pickup point"
                     />
-                    <input
-                      id="trip-date"
-                      type="date"
-                      min={today}
-                      value={date}
-                      onChange={(e) => setDate(e.target.value)}
-                      className="w-full bg-transparent text-sm sm:text-base font-semibold text-ink focus:outline-none"
-                      required
+
+                    <PlaceSelect
+                      id="to-place"
+                      label="To"
+                      value={to}
+                      onChange={setTo}
+                      variant="to"
+                      placeholder="Choose destination"
                     />
                   </div>
+
+                  {/* Swap button: right-aligned on divider for mobile, centered on md+ */}
+                  <button
+                    type="button"
+                    onClick={handleSwap}
+                    aria-label="Swap pickup and destination"
+                    title="Swap"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 md:right-auto md:left-1/2 md:-translate-x-1/2 w-8 h-8 rounded-full bg-page-bg border border-divider flex items-center justify-center text-navy hover:bg-amber hover:border-amber hover:text-surface hover:scale-105 transition-all shadow-xs z-10"
+                  >
+                    <ArrowUpDown className="w-4 h-4 md:rotate-90" />
+                  </button>
                 </div>
 
-                <TimePicker
-                  id="earliest-time"
-                  label="Earliest time"
-                  value={earliestTime}
-                  onChange={setEarliestTime}
-                />
-                <TimePicker
-                  id="latest-time"
-                  label="Latest time"
-                  value={latestTime}
-                  onChange={setLatestTime}
-                />
-              </div>
+                {/* Date & Time Card: stacked on mobile, 3-col on md+ */}
+                <div className="bg-surface rounded-2xl text-ink grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-divider overflow-hidden shadow-sm">
+                  <div className="px-4 py-3">
+                    <label
+                      htmlFor="trip-date"
+                      className="block text-[11px] font-medium uppercase tracking-wider text-grey-text mb-1"
+                    >
+                      Date
+                    </label>
+                    <div className="flex items-center gap-2.5">
+                      <Calendar
+                        className="w-4 h-4 text-grey-text shrink-0"
+                        aria-hidden="true"
+                      />
+                      <input
+                        id="trip-date"
+                        type="date"
+                        min={today}
+                        value={date}
+                        onChange={(e) => setDate(e.target.value)}
+                        className="w-full bg-transparent text-sm sm:text-base font-semibold text-ink focus:outline-none"
+                        required
+                      />
+                    </div>
+                  </div>
 
-              <p className="text-xs text-white/75 px-1">
-                A wider time range means a faster match.
-              </p>
+                  <TimePicker
+                    id="earliest-time"
+                    label="Earliest time"
+                    value={earliestTime}
+                    onChange={setEarliestTime}
+                  />
+                  <TimePicker
+                    id="latest-time"
+                    label="Latest time"
+                    value={latestTime}
+                    onChange={setLatestTime}
+                  />
+                </div>
 
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full h-14 rounded-2xl bg-amber text-navy font-bold text-base flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.99] transition disabled:opacity-70"
-              >
-                {submitting ? (
-                  <>
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                    <span>Posting request...</span>
-                  </>
-                ) : (
-                  "Find a buddy"
-                )}
-              </button>
-            </form>
-          )}
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-1">
+                  <p className="text-xs text-sage/85">
+                    A wider time window increases your chance of an instant match.
+                  </p>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="group w-full h-14 rounded-2xl bg-amber text-surface font-bold text-base flex items-center justify-center gap-2 shadow-[0_12px_28px_-8px_rgba(229,104,53,0.5)] hover:brightness-95 active:scale-[0.99] transition-all disabled:opacity-70"
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      <span>Posting request...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Find a buddy</span>
+                      <ArrowRight
+                        className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </>
+                  )}
+                </button>
+              </form>
+            )}
+          </div>
         </section>
 
         {/* PC Companion Sidebar */}
         <aside className="lg:col-span-5 space-y-5">
           {/* Quick Stops / Live Summary */}
-          <div className="bg-white rounded-3xl border border-divider p-6">
+          <div className="bg-surface rounded-3xl border border-divider p-6 shadow-sm">
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-base font-bold text-navy">
                 {activeRequest ? "Current Trip Status" : "Quick Stops"}
@@ -360,7 +407,7 @@ export default function HomePage() {
             </div>
 
             {activeRequest ? (
-              <div className="rounded-2xl bg-page-bg p-4 space-y-2 text-sm">
+              <div className="rounded-2xl bg-page-bg border border-divider p-4 space-y-2 text-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-medium text-grey-text">
                     Status
@@ -397,7 +444,7 @@ export default function HomePage() {
             ) : (
               <>
                 <p className="text-xs text-grey-text mb-3.5">
-                  Click any stop to quickly set your pickup or destination.
+                  Tap a stop to set your pickup first, then your destination.
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {PLACES.map((place) => {
@@ -408,7 +455,7 @@ export default function HomePage() {
                         key={place}
                         type="button"
                         onClick={() => handleQuickPlace(place)}
-                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors ${
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
                           isFrom
                             ? "bg-green-dot/10 border-green-dot/40 text-green-dot"
                             : isTo
@@ -426,17 +473,22 @@ export default function HomePage() {
             )}
           </div>
 
-          {/* How ShareE Works */}
-          <div className="bg-white rounded-3xl border border-divider p-6">
+          {/* How ShareE Works Timeline */}
+          <div className="bg-surface rounded-3xl border border-divider p-6 shadow-sm">
             <h2 className="text-base font-bold text-navy mb-4">
               How ShareE Works
             </h2>
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-xl bg-page-bg flex items-center justify-center text-navy shrink-0">
+            <div className="relative space-y-4">
+              <div
+                aria-hidden="true"
+                className="absolute left-[17px] top-5 bottom-5 w-px bg-divider"
+              />
+
+              <div className="relative flex items-start gap-3.5">
+                <div className="relative z-10 w-9 h-9 rounded-xl bg-page-bg border border-divider flex items-center justify-center shrink-0">
                   <MapPin className="w-4 h-4 text-green-dot" />
                 </div>
-                <div>
+                <div className="pt-0.5">
                   <p className="text-sm font-semibold text-ink">
                     1. Post route &amp; time window
                   </p>
@@ -446,11 +498,11 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-xl bg-page-bg flex items-center justify-center text-navy shrink-0">
+              <div className="relative flex items-start gap-3.5">
+                <div className="relative z-10 w-9 h-9 rounded-xl bg-page-bg border border-divider flex items-center justify-center shrink-0">
                   <Clock className="w-4 h-4 text-amber" />
                 </div>
-                <div>
+                <div className="pt-0.5">
                   <p className="text-sm font-semibold text-ink">
                     2. Instant overlap matching
                   </p>
@@ -461,21 +513,28 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-xl bg-page-bg flex items-center justify-center text-navy shrink-0">
+              <div className="relative flex items-start gap-3.5">
+                <div className="relative z-10 w-9 h-9 rounded-xl bg-page-bg border border-divider flex items-center justify-center shrink-0">
                   <Users className="w-4 h-4 text-navy" />
                 </div>
-                <div>
+                <div className="pt-0.5">
                   <p className="text-sm font-semibold text-ink">
                     3. Confirm &amp; split the fare
                   </p>
                   <p className="text-xs text-grey-text mt-0.5">
-                    Confirm your match, meet up, and split the auto-rickshaw
-                    fare.
+                    Confirm your match, meet up, and split the ride fare.
                   </p>
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Privacy / Trust Note */}
+          <div className="flex items-center gap-3 rounded-2xl bg-sage/45 border border-divider px-4 py-3.5">
+            <ShieldCheck className="w-4 h-4 text-navy shrink-0" aria-hidden="true" />
+            <p className="text-xs font-medium text-navy/85">
+              Contact details stay private until both riders confirm the match.
+            </p>
           </div>
         </aside>
       </div>
