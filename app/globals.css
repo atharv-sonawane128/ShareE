@@ -5,8 +5,17 @@
 @layer base {
   html,
   body {
-    background-color: #f2ead7;
-    color: #123b2d;
+    background-color: #0e1017;
+    color: #f4f6fa;
     -webkit-tap-highlight-color: transparent;
   }
+}
+
+/* Hide scrollbars for wheel picker */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
