@@ -50,23 +50,23 @@ export default function WelcomePage() {
 
   if (loading || user) {
     return (
-      <div className="min-h-screen bg-[#F2EAD7] flex flex-col items-center justify-center p-6">
-        <div className="w-11 h-11 rounded-full border-[3px] border-[#DED6C4] border-t-[#E56835] animate-spin mb-4" />
-        <p className="text-sm font-medium text-[#77745E]">Loading ShareE...</p>
+      <div className="min-h-screen bg-[#0E1017] flex flex-col items-center justify-center p-6">
+        <div className="w-11 h-11 rounded-full border-[3px] border-[#2A2E3D] border-t-[#D4F639] animate-spin mb-4" />
+        <p className="text-sm font-medium text-[#9499AB]">Loading ShareE...</p>
       </div>
     );
   }
 
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-[#F2EAD7] text-[#123B2D] flex flex-col">
+    <main className="relative min-h-screen overflow-x-hidden bg-[#0E1017] text-[#F4F6FA] flex flex-col">
       {/* Subtle background lighting & gradient depth */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
       >
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(220,227,212,0.6),transparent_70%)]" />
-        <div className="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-[#E56835]/[0.08] blur-3xl" />
-        <div className="absolute bottom-0 right-0 h-[28rem] w-[28rem] rounded-full bg-[#DCE3D4]/50 blur-3xl" />
+        <div className="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-[#D4F639]/[0.08] blur-3xl" />
+        <div className="absolute bottom-0 right-0 h-[28rem] w-[28rem] rounded-full bg-[#232836]/50 blur-3xl" />
       </div>
 
       {/* Main Content Container */}
@@ -78,8 +78,8 @@ export default function WelcomePage() {
           }`}
         >
           <Logo size="lg" />
-          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#DED6C4] bg-[#FAF7EE] px-3.5 py-1.5 text-xs font-medium text-[#123B2D]">
-            <Sparkles className="w-3.5 h-3.5 text-[#E56835]" aria-hidden="true" />
+          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#2A2E3D] bg-[#181B24] px-3.5 py-1.5 text-xs font-medium text-[#F4F6FA]">
+            <Sparkles className="w-3.5 h-3.5 text-[#D4F639]" aria-hidden="true" />
             Smart Ride Sharing
           </span>
         </header>
@@ -97,16 +97,16 @@ export default function WelcomePage() {
           >
             <h1
               id="hero-heading"
-              className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight leading-[1.1] text-[#123B2D] mb-5"
+              className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight leading-[1.1] text-[#F4F6FA] mb-5"
             >
               Your Route.{" "}
               <span className="block sm:inline">Your People.</span>{" "}
-              <span className="block text-[#E56835] mt-1 sm:mt-1.5">
+              <span className="block text-[#D4F639] mt-1 sm:mt-1.5">
                 Your Savings.
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-[#77745E] max-w-xl leading-relaxed mb-8">
+            <p className="text-base sm:text-lg text-[#9499AB] max-w-xl leading-relaxed mb-8">
               Find people travelling your way. Share your ride, split the fare,
               and make every journey more affordable.
             </p>
@@ -115,7 +115,7 @@ export default function WelcomePage() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto mb-10 lg:mb-12">
               <Link
                 href="/signup/"
-                className="group inline-flex items-center justify-center gap-2 h-[52px] px-7 rounded-xl bg-[#E56835] text-[#FAF7EE] font-semibold text-base shadow-[0_10px_30px_-10px_rgba(229,104,53,0.4)] hover:bg-[#d65b29] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E56835] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2EAD7] transition-all duration-200"
+                className="group inline-flex items-center justify-center gap-2 h-[52px] px-7 rounded-xl bg-[#D4F639] text-[#181B24] font-semibold text-base shadow-[0_10px_30px_-10px_rgba(229,104,53,0.4)] hover:bg-[#d65b29] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4F639] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E1017] transition-all duration-200"
               >
                 <span>Get Started</span>
                 <ArrowRight
@@ -126,7 +126,7 @@ export default function WelcomePage() {
 
               <Link
                 href="/login/"
-                className="inline-flex items-center justify-center h-[52px] px-7 rounded-xl border border-[#123B2D]/35 bg-transparent text-[#123B2D] font-semibold text-base hover:bg-[#123B2D]/[0.06] hover:border-[#123B2D]/60 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123B2D]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2EAD7] transition-all duration-200"
+                className="inline-flex items-center justify-center h-[52px] px-7 rounded-xl border border-[#F4F6FA]/35 bg-transparent text-[#F4F6FA] font-semibold text-base hover:bg-[#F4F6FA]/[0.06] hover:border-[#F4F6FA]/60 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4F6FA]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0E1017] transition-all duration-200"
               >
                 Log In
               </Link>
@@ -137,18 +137,18 @@ export default function WelcomePage() {
               {FEATURES.map(({ icon: Icon, title, description }) => (
                 <div
                   key={title}
-                  className="h-full flex flex-col rounded-2xl bg-[#FAF7EE] border border-[#DED6C4] p-4 shadow-sm hover:border-[#123B2D]/25 transition-all duration-200"
+                  className="h-full flex flex-col rounded-2xl bg-[#181B24] border border-[#2A2E3D] p-4 shadow-sm hover:border-[#F4F6FA]/25 transition-all duration-200"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-[#E56835]/10 border border-[#E56835]/20 flex items-center justify-center mb-3 shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#D4F639]/10 border border-[#D4F639]/20 flex items-center justify-center mb-3 shrink-0">
                     <Icon
-                      className="w-[18px] h-[18px] text-[#E56835]"
+                      className="w-[18px] h-[18px] text-[#D4F639]"
                       aria-hidden="true"
                     />
                   </div>
-                  <h2 className="text-sm font-semibold text-[#123B2D] mb-1">
+                  <h2 className="text-sm font-semibold text-[#F4F6FA] mb-1">
                     {title}
                   </h2>
-                  <p className="text-xs text-[#77745E] leading-relaxed">
+                  <p className="text-xs text-[#9499AB] leading-relaxed">
                     {description}
                   </p>
                 </div>
@@ -166,24 +166,24 @@ export default function WelcomePage() {
               {/* Soft orange ambient glow behind preview card */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-3 rounded-3xl bg-[#E56835]/[0.09] blur-2xl"
+                className="pointer-events-none absolute -inset-3 rounded-3xl bg-[#D4F639]/[0.09] blur-2xl"
               />
 
-              <div className="relative rounded-3xl bg-gradient-to-b from-[#123B2D] to-[#0D2B21] border border-[#123B2D] p-5 sm:p-6 shadow-[0_24px_60px_-15px_rgba(18,59,45,0.35)]">
+              <div className="relative rounded-3xl bg-gradient-to-b from-[#F4F6FA] to-[#0D2B21] border border-[#F4F6FA] p-5 sm:p-6 shadow-[0_24px_60px_-15px_rgba(18,59,45,0.35)]">
                 {/* Preview Header */}
-                <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[#FAF7EE]/15">
+                <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[#181B24]/15">
                   <div className="flex items-center gap-2.5">
                     <span
-                      className="w-2 h-2 rounded-full bg-[#E56835]"
+                      className="w-2 h-2 rounded-full bg-[#D4F639]"
                       aria-hidden="true"
                     />
-                    <span className="text-sm font-semibold text-[#FAF7EE] tracking-tight">
+                    <span className="text-sm font-semibold text-[#181B24] tracking-tight">
                       Live Route Matching
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DCE3D4]/15 border border-[#DCE3D4]/30 px-2.5 py-1 text-[11px] font-semibold text-[#DCE3D4]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#232836]/15 border border-[#232836]/30 px-2.5 py-1 text-[11px] font-semibold text-[#232836]">
                     <span
-                      className="w-1.5 h-1.5 rounded-full bg-[#DCE3D4]"
+                      className="w-1.5 h-1.5 rounded-full bg-[#232836]"
                       aria-hidden="true"
                     />
                     Demo Preview
@@ -191,27 +191,27 @@ export default function WelcomePage() {
                 </div>
 
                 {/* Route Information */}
-                <div className="rounded-2xl bg-[#FAF7EE] border border-[#DED6C4] p-4 mb-4">
+                <div className="rounded-2xl bg-[#181B24] border border-[#2A2E3D] p-4 mb-4">
                   <div className="relative flex flex-col gap-5">
                     {/* Vertical connecting route line */}
                     <div
                       aria-hidden="true"
-                      className="absolute left-[9px] top-4 bottom-4 w-px bg-gradient-to-b from-[#123B2D]/50 via-[#DED6C4] to-[#E56835]/80"
+                      className="absolute left-[9px] top-4 bottom-4 w-px bg-gradient-to-b from-[#F4F6FA]/50 via-[#2A2E3D] to-[#D4F639]/80"
                     />
 
                     {/* Starting Location */}
                     <div className="relative flex items-center gap-3.5">
                       <span
-                        className="relative z-10 w-5 h-5 rounded-full bg-[#123B2D]/15 border border-[#123B2D]/40 flex items-center justify-center shrink-0"
+                        className="relative z-10 w-5 h-5 rounded-full bg-[#F4F6FA]/15 border border-[#F4F6FA]/40 flex items-center justify-center shrink-0"
                         aria-hidden="true"
                       >
-                        <span className="w-2 h-2 rounded-full bg-[#123B2D]" />
+                        <span className="w-2 h-2 rounded-full bg-[#F4F6FA]" />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-[11px] uppercase tracking-wider font-medium text-[#77745E]">
+                        <p className="text-[11px] uppercase tracking-wider font-medium text-[#9499AB]">
                           Pickup
                         </p>
-                        <p className="text-sm font-semibold text-[#123B2D] truncate">
+                        <p className="text-sm font-semibold text-[#F4F6FA] truncate">
                           Railway Station
                         </p>
                       </div>
@@ -220,16 +220,16 @@ export default function WelcomePage() {
                     {/* Destination */}
                     <div className="relative flex items-center gap-3.5">
                       <span
-                        className="relative z-10 w-5 h-5 rounded-full bg-[#E56835]/15 border border-[#E56835]/45 flex items-center justify-center shrink-0"
+                        className="relative z-10 w-5 h-5 rounded-full bg-[#D4F639]/15 border border-[#D4F639]/45 flex items-center justify-center shrink-0"
                         aria-hidden="true"
                       >
-                        <span className="w-2 h-2 rounded-full bg-[#E56835]" />
+                        <span className="w-2 h-2 rounded-full bg-[#D4F639]" />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-[11px] uppercase tracking-wider font-medium text-[#77745E]">
+                        <p className="text-[11px] uppercase tracking-wider font-medium text-[#9499AB]">
                           Destination
                         </p>
-                        <p className="text-sm font-semibold text-[#123B2D] truncate">
+                        <p className="text-sm font-semibold text-[#F4F6FA] truncate">
                           College Campus
                         </p>
                       </div>
@@ -238,14 +238,14 @@ export default function WelcomePage() {
                 </div>
 
                 {/* Matching Information */}
-                <div className="rounded-2xl bg-[#F2EAD7] border border-[#DED6C4] p-4 mb-4">
+                <div className="rounded-2xl bg-[#0E1017] border border-[#2A2E3D] p-4 mb-4">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-medium text-[#77745E]">
+                    <span className="text-xs font-medium text-[#9499AB]">
                       Suggested Match
                     </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#123B2D]">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F4F6FA]">
                       <span
-                        className="w-1.5 h-1.5 rounded-full bg-[#E56835]"
+                        className="w-1.5 h-1.5 rounded-full bg-[#D4F639]"
                         aria-hidden="true"
                       />
                       Match Found
@@ -254,26 +254,26 @@ export default function WelcomePage() {
 
                   <div className="flex items-center gap-3">
                     <div
-                      className="w-10 h-10 rounded-full bg-[#E56835]/15 border border-[#E56835]/30 flex items-center justify-center shrink-0"
+                      className="w-10 h-10 rounded-full bg-[#D4F639]/15 border border-[#D4F639]/30 flex items-center justify-center shrink-0"
                       aria-hidden="true"
                     >
-                      <User className="w-5 h-5 text-[#E56835]" />
+                      <User className="w-5 h-5 text-[#D4F639]" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[#123B2D]">
+                      <p className="text-sm font-semibold text-[#F4F6FA]">
                         Travel Buddy
                       </p>
-                      <p className="text-xs text-[#77745E]">Shared route</p>
+                      <p className="text-xs text-[#9499AB]">Shared route</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Fare Section */}
-                <div className="flex items-center justify-between rounded-2xl bg-[#FAF7EE] border border-[#DED6C4] px-4 py-3">
-                  <span className="text-xs font-medium text-[#77745E]">
+                <div className="flex items-center justify-between rounded-2xl bg-[#181B24] border border-[#2A2E3D] px-4 py-3">
+                  <span className="text-xs font-medium text-[#9499AB]">
                     Fare Sharing
                   </span>
-                  <span className="text-sm font-bold text-[#E56835]">
+                  <span className="text-sm font-bold text-[#D4F639]">
                     Split Fairly
                   </span>
                 </div>
