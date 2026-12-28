@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Hash, LogOut, Mail, Phone, ShieldCheck, Trash2, User } from "lucide-react";
+import Link from "next/link";
+import { FileText, Hash, LogOut, Mail, Phone, ShieldCheck, Trash2, User } from "lucide-react";
 import toast from "react-hot-toast";
 import {
   collection,
@@ -150,6 +151,14 @@ export default function ProfilePage() {
 
       {/* Actions */}
       <div className="space-y-3 pt-2">
+        <Link
+          href="/privacy-policy/"
+          className="w-full py-3.5 rounded-full bg-surface border border-divider text-ink font-semibold text-sm flex items-center justify-center gap-2 hover:bg-surface-elevated transition-colors"
+        >
+          <FileText className="w-4 h-4 text-lime" />
+          <span>Privacy Policy</span>
+        </Link>
+
         <button
           type="button"
           onClick={handleLogout}
